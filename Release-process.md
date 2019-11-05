@@ -60,6 +60,7 @@ git push origin v0.X.0-candidate-1
 Generate a jar package for the backend.
 
 ```
+tar -czvf apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz .
 $ ./gradlew build
 ```
 
