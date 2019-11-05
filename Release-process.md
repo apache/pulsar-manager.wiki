@@ -90,8 +90,8 @@ cd svn pulsar-manager
 svn mkdir pulsar-manager-0.X.0-candidate-1
 
 cd pulsar-manager-0.X.0-candidate-1
-cp apache-pulsar-manager-0.X.0-src.tar.gz .
-cp apache-pulsar-manager-0.X.0-bin.tar.gz .
+cp apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz .
+cp apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz .
 
 svn add *
 svn ci -m 'Staging artifacts and signature for Pulsar Manager release 0.X.0'
