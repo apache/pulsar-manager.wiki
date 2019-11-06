@@ -20,6 +20,8 @@ Compare the contents of file .sha512, .asc to ensure consistency.
 ```
 
 ```
+mkdir -p apache-pulsar-manager-release-bin
+tar -zxvf apache-pulsar-manager-release-bin.tar.gz -C ./apache-pulsar-manager-release-bin
 cd apache-pulsar-manager-<release>
 ```
 
