@@ -2,6 +2,13 @@
 
 Unzip the server distribution `apache-pulsar-manager-<release>-bin.tar.gz`. The unzipped binary is in a directory called `apache-pulsar-manager-<release>`. All the operations below happen within that directory.
 
+## Validation checksum
+
+```
+shasum -a 512 apache-pulsar-manager-<release>-src.tar.gz
+shasum -a 512 apache-pulsar-manager-<release>-bin.tar.gz
+```
+
 ## Start Pulsar standalone
 
 ```
