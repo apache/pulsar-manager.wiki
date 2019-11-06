@@ -19,6 +19,8 @@ Compare the contents of file .sha512, .asc to ensure consistency.
 ./bin/pulsar standalone -nss -a 127.0.0.1
 ```
 
+## Validation bin.tar.gz
+
 ```
 mkdir -p apache-pulsar-manager-release-bin
 tar -zxvf apache-pulsar-manager-release-bin.tar.gz -C ./apache-pulsar-manager-release-bin
@@ -141,3 +143,24 @@ Password: pulsar
 ```
 nginx -s stop
 ```
+
+## Validation src.tar.gz
+
+### Validation backend
+```
+tar -zxvf apache-pulsar-manager-<release>-src.tar.gz
+cd pulsar-manager-release
+./gradlew build
+java -jar libs/pulsar-manager.jar
+```
+
+### Validation frontend
+
+```
+cd front-end
+npm install --save
+npm run dev
+```
+Open the website http://localhost:9527 and log in to.
+Username: pulsar
+Password: pulsar
