@@ -5,9 +5,13 @@ Unzip the server distribution `apache-pulsar-manager-<release>-bin.tar.gz`. The 
 ## Validation checksum
 
 ```
+gpg -b --armor apache-pulsar-manager-<release>-bin.tar.gz
+gpg -b --armor apache-pulsar-manager-<release>-bin.tar.gz
 shasum -a 512 apache-pulsar-manager-<release>-src.tar.gz
 shasum -a 512 apache-pulsar-manager-<release>-bin.tar.gz
 ```
+
+Compare the contents of file .sha512, .asc to ensure consistency.
 
 ## Start Pulsar standalone
 
