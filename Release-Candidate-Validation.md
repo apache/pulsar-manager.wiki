@@ -150,7 +150,8 @@ nginx -s stop
 tar -zxvf apache-pulsar-manager-<release>-src.tar.gz
 cd pulsar-manager-release
 ./gradlew build
-java -jar build/libs/pulsar-manager-<release>.jar
+unzip build/distributions/pulsar-manager-0.X.0-release.zip
+./pulsar-manager-0.X.0-release/bin/pulsar-manager-0.X.0-release --logging.level.org.apache=INFO
 ```
 
 ### Validation frontend
