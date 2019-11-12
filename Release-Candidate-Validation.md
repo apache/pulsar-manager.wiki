@@ -118,27 +118,27 @@ cd pulsar-manager/bin
 ./pulsar-manager
 ```
 
-
-5. Open the website http://localhost:9527 and log in to.
+### Validation
+1. Open the website http://localhost:9527 and log in to.
 Username: pulsar
 Password: pulsar
 
 
-6. Validate the login.
+2. Validate the login.
 
-7. Validate a new environment.
+3. Validate a new environment.
 
-8. Validate a tenant.
+4. Validate a tenant.
 
-9. Validate a namespace.
+5. Validate a namespace.
 
-10. Validate a topi.c
+6. Validate a topi.c
 
-11. Validate a subscription.
+7. Validate a subscription.
 
-12. Validate a cluster.
+8. Validate a cluster.
 
-13. Stop nginx.
+9. Stop nginx.
 
 ```
 nginx -s stop
