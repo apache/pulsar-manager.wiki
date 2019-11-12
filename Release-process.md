@@ -60,7 +60,7 @@ git push origin v0.X.0-candidate-1
 Generate a jar package for the backend.
 
 ```
-$ ./gradlew build
+$ ./gradlew clean distTar
 ```
 
 Generate a dist file for the frontend.
