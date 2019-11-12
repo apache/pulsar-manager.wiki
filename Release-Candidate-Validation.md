@@ -22,7 +22,6 @@ Compare the contents of file .sha512, .asc to ensure consistency.
 ```
 tar -zxvf apache-pulsar-manager-0.X.0-release-bin.tar.gz
 cd pulsar-manager
-tar -zxvf pulsar-manager.tar
 ```
 
 ### Start Pulsar Manager frontend service
@@ -114,8 +113,8 @@ nginx
 ### Start Pulsar Manager backend service
 
 ```
-cd pulsar-manager/bin
-./pulsar-manager
+tar -zxvf pulsar-manager.tar
+./pulsar-manager/bin/pulsar-manager --logging.level.org.apache=INFO
 ```
 
 ### Validation
