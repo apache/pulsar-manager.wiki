@@ -92,9 +92,9 @@ gpg -b --armor apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz
 shasum -a 512 apache-pulsar-manager-0.X.0-candidate-2-bin.tar.gz > apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz.sha512
 shasum -a 512 apache-pulsar-manager-0.X.0-candidate-2-src.tar.gz > apache-pulsar-manager-0.X.0-candidate-2-src.tar.gz.sha512
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager pulsar-manager
-cd svn pulsar-manager
+cd pulsar-manager
 
-svn mkdir pulsar-manager-0.X.0-candidate-1
+mkdir pulsar-manager-0.X.0-candidate-1
 
 cd pulsar-manager-0.X.0-candidate-1
 cp apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz .
