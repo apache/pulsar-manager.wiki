@@ -20,15 +20,9 @@ Compare the contents of file .sha512, .asc to ensure consistency.
 ## Validation bin.tar.gz
 
 ```
-mkdir -p apache-pulsar-manager-release-bin
-tar -zxvf apache-pulsar-manager-release-bin.tar.gz -C ./apache-pulsar-manager-release-bin
-cd apache-pulsar-manager-<release>
-```
-
-### Start Pulsar Manager backend service
-
-```
-java -jar pulsar-manager.jar 
+tar -zxvf apache-pulsar-manager-0.X.0-release-bin.tar.gz
+cd pulsar-manager
+tar -zxvf pulsar-manager.tar
 ```
 
 ### Start Pulsar Manager frontend service
@@ -116,6 +110,14 @@ cp nginx.conf /usr/local/etc/nginx/
 nginx -t
 nginx
 ```
+
+### Start Pulsar Manager backend service
+
+```
+cd pulsar-manager/bin
+./pulsar-manager
+```
+
 
 5. Open the website http://localhost:9527 and log in to.
 Username: pulsar
