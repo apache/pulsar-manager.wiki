@@ -74,10 +74,13 @@ $ npm run build:prod
 Generate a release candidate package.
 
 ```
-$ mkdir -p temp-release
+$ mkdir -p temp-release temp-release/pulsar-manager
 $ cd temp-release
-$ cp -r ../build/libs/pulsar-manager.jar ../front-end/dist .
-$ tar -czvf apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz pulsar-manager.jar dist/*
+$ cp ../distribution/LICENSE.bin.txt pulsar-manager/LICENSE
+$ cp ../distribution/NOTICE.bin.txt pulsar-manager/NOTICE
+$ cp -r ../distribution/licenses pulsar-manager/
+$ cp -r ../build/distributions/pulsar-manager.tar ../front-end/dist pulsar-manager
+$ tar -czvf apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz pulsar-manager.tar pulsar-manager
 ```
 
 4. Sign and stage the artifacts
