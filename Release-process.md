@@ -175,10 +175,10 @@ $ git tag -u $USER@apache.org v0.X.0 -m 'Release v0.X.0'
 $ git push origin v0.X.0
 ```
 
-Promote the artifacts on the release location:
+Promote the artifacts on the release location (need PMC permisions):
 
 ```
-svn move https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz \
+svn move https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz \
          https://dist.apache.org/repos/dist/release/pulsar/puslar-manager/pulsar-manager-0.X.0/apache-pulsar-manager-0.X.0-src.tar.gz
 Remove the old releases (if any). We only need the latest release there, older releases are available through the Apache archive:
 ```
