@@ -175,7 +175,7 @@ $ git tag -u $USER@apache.org v0.X.0 -m 'Release v0.X.0'
 $ git push origin v0.X.0
 ```
 
-Promote the artifacts on the release location (need PMC permisions):
+Promote the artifacts on the release location (need PMC permissions):
 
 ```
 svn move https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz \
