@@ -20,9 +20,12 @@ In Pulsar Manager, *Users* are the ones who logged into Pulsar Manager through a
 Once a user logs in Pulsar Manager, he/she is authentication to interact with Pulsar Manager. Pulsar Manager will authorize he/she permissions on accessing resources based on his/her associated role bindings.
 #### Authorization
 Pulsar Manager uses an RBAC system for regulating access to Pulsar resources based on the roles of individual users it manages. In the RBAC system, there are 2 top-level types.
+
 - Role
 - RoleBinding
+
 ##### Role
+
 In the RBAC system, a role contains rules that represent a set of permissions. Permissions are purely additive (there are no “deny” rules). 
 Permission is comprised of `resources` and `verbs`. `resources` indicates the resource that this permission is applied on; while `verbs` indicates what accesses that this permission is granted for. We use `<resource-type>#<resource-name>: [ verb1, verb2 ]` for describing the permission in the remaining of this proposal.
 For example, `cluster#my-cluster: [admin]` indicates that the role has admin permission on `my-cluster` cluster; while `namespace#my-tenant/my-namespace: [admin, produce]` indicates that the role has permissions to administer `my-tenant/my-namespace` and produce messages to it.
@@ -30,22 +33,25 @@ For example, `cluster#my-cluster: [admin]` indicates that the role has admin per
 Currently, the available resources and the corresponding supported verbs are listed in the following table.
 
 | Resource Type | Resource Name | Verbs |
-+——————————+————————————+—————-+
-| Clusters           |  <cluster-name> | Admin |
-| Brokers            |  <cluster-name> | Admin |
-| Ns Isolation Policy |  <cluster-name> | Admin |
-| Failure Domain | <cluster-name> | Admin |
-| Tenants | <tenant-name> | Admin |
-| Namespaces | <namespace-name> | Admin, Produce, Consume, Function |
-| Topics | <topic-name> | Produce, Consume |
-| Roles | <role name> | Admin |
-| RoleBinding | <rolebinding name> | Admin |
+|---------------|---------------|------|
+| Clusters           |  `<cluster-name>` | Admin |
+| Brokers            |  `<cluster-name>` | Admin |
+| Ns Isolation Policy |  `<cluster-name>` | Admin |
+| Failure Domain | `<cluster-name>` | Admin |
+| Tenants | `<tenant-name>` | Admin |
+| Namespaces | `<namespace-name>` | Admin, Produce, Consume, Function |
+| Topics | `<topic-name>` | Produce, Consume |
+| Roles | `<role name>` | Admin |
+| RoleBinding | `<rolebinding name>` | Admin |
+
 #### RoleBinding
 A role binding grants the permissions defined in a role to a user or a set of users. It holds a list of subjects (users, or groups if we add in the future), and a reference to the role being granted.
 ### Implementation
 #### Backend Changes
 Back-end services We continue to maintain the existing architecture, we only need to add a few more tables.
 ##### Define interface
+
+```
 public interface TenantsRepository {
   // Create a tenant
   void save(TenantEntity tenantsEntity);
@@ -122,8 +128,12 @@ public interface RoleBindingRepository {
   // Update role binding
   void updateByRoleBinding(RoleBindingEntitty roleBindingEntitty);
 }
+```
 TenantEntity, NamespaceEntity, UserEntity, RoleEntity, RoleBindingEntitty, these five objects are defined according to the following table mechanism information.
+
 ##### Define table structure
+
+```
 CREATE TABLE IF NOT EXISTS tenants (
    tenant_id INTEGER NOT NULL PRIMARY KEY,
   tenant varchar(255) NOT NULL,
@@ -137,7 +147,9 @@ CREATE TABLE IF NOT EXISTS namespaces (
   namespace varchar(255) NOT NULL,
   UNIQUE (tenant, namespace)
 );
+```
 These two tables are used to store tenants and namespaces. Paging query and filtering query cannot be implemented in pulsar at present. Therefore, after users create tenants and namespaces, they need to cache one here. After users log in, they can only see their own tenants and namespaces.
+```
 CREATE TABLE IF NOT EXISTS users (
   user_id BIGINT PRIMARY KEY AUTO_INCREMENT,
   name varchar(256) NOT NULL,
@@ -146,7 +158,9 @@ CREATE TABLE IF NOT EXISTS users (
   phone_number varchar(48),
   UNIQUE (name)
 )
+```
 The user name should be unique, whether the platform logs in or the third party logs in.
+```
 CREATE TABLE IF NOT EXISTS roles (
   role_id BIGINT PRIMARY KEY AUTO_INCREMENT,
   role_name varchar(256) NOT NULL,
@@ -156,7 +170,10 @@ CREATE TABLE IF NOT EXISTS roles (
   resource_verbs varchar(1024),
   UNIQUE (role)
 );
+```
 Table roles are used to save the role, which is the same as the role in pulsar. The role table includes resource types, resource names, and resource verbs, as described above.
+
+```
 CREATE TABLE IF NOT EXISTS role_binding(
   role_binding_id BIGINT PRIMARY KEY AUTO_INCREMENT,
   name varchar(256) NOT NULL,
@@ -165,6 +182,7 @@ CREATE TABLE IF NOT EXISTS role_binding(
   user_id BIGINT NOT NULL,
   UNIQUE (name)
 );
+```
 #### Frontend Changes
 The front-end content needs to be displayed according to the role of the backend user. For example, if a user only has the permissions of namespace A, the user should not see and operate other resources.
 The current frontend is for super administrators, so the contents of the frontend should be redesigned and implemented.
