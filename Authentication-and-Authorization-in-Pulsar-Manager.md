@@ -14,7 +14,7 @@ This proposal introduces a user management system for authentication and role-ba
 #### Overview
 The proposed authentication and authorization system in Pulsar Manager is illustrated below.
 
-
+![auth.png](https://user-images.githubusercontent.com/1907867/69512852-99719180-0f3d-11ea-87ab-12470d0faa94.png)
 
 #### Authentication
 In Pulsar Manager, *Users* are the ones who logged into Pulsar Manager through an identity and authentication provider, such as Google Cloud Identity, LDAP, Github, OpenID, and etc. A simple registration and login system can be implemented for users to get started easily. Pulsar Manager adopters can also customize their own implementation. 
