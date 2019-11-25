@@ -12,7 +12,8 @@ This proposal introduces a user management system for authentication and role-ba
 
 ### Proposal
 #### Overview
-The proposed authentication and authorization system in Pulsar Manager is illustrated as below.
+The proposed authentication and authorization system in Pulsar Manager is illustrated below.
+
 
 
 #### Authentication
