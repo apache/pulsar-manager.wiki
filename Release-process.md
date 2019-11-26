@@ -80,25 +80,25 @@ $ cp ../distribution/LICENSE.bin.txt pulsar-manager/LICENSE
 $ cp ../distribution/NOTICE.bin.txt pulsar-manager/NOTICE
 $ cp -r ../distribution/licenses pulsar-manager/
 $ cp -r ../build/distributions/pulsar-manager.tar ../front-end/dist pulsar-manager
-$ tar -czvf apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz pulsar-manager.tar pulsar-manager
+$ tar -czvf apache-pulsar-manager-0.X.0-bin.tar.gz pulsar-manager.tar pulsar-manager
 ```
 
 4. Sign and stage the artifacts
 The src and bin artifacts need to be signed and uploaded to the dist SVN repository for staging.
 
 ```
-gpg -b --armor apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz
-gpg -b --armor apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz
-shasum -a 512 apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz > apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz.sha512
-shasum -a 512 apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz > apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz.sha512
+gpg -b --armor apache-pulsar-manager-0.X.0-bin.tar.gz
+gpg -b --armor apache-pulsar-manager-0.X.0-src.tar.gz
+shasum -a 512 apache-pulsar-manager-0.X.0-bin.tar.gz > apache-pulsar-manager-0.X.0-bin.tar.gz.sha512
+shasum -a 512 apache-pulsar-manager-0.X.0-src.tar.gz > apache-pulsar-manager-0.X.0-src.tar.gz.sha512
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager pulsar-manager
 cd pulsar-manager
 
 mkdir pulsar-manager-0.X.0-candidate-1
 
 cd pulsar-manager-0.X.0-candidate-1
-cp apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz .
-cp apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz .
+cp apache-pulsar-manager-0.X.0-src.tar.gz .
+cp apache-pulsar-manager-0.X.0-bin.tar.gz .
 
 svn add *
 svn ci -m 'Staging artifacts and signature for Pulsar Manager release 0.X.0'
@@ -154,13 +154,13 @@ The vote will be open for at least 72 hours. It is adopted by majority approval,
 
 
 Source and binary files:
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-bin.tar.gz
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-src.tar.gz
 
 SHA-1 checksums:
 
-028313cbbb24c5647e85a6df58a48d3c560aacc9  apache-pulsar-manager-0.X.0-candidate-1-bin.tar.gz
-97bb1000f70011e9a585186590e0688586590e09  apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz
+028313cbbb24c5647e85a6df58a48d3c560aacc9  apache-pulsar-manager-0.X.0-bin.tar.gz
+97bb1000f70011e9a585186590e0688586590e09  apache-pulsar-manager-0.X.0-src.tar.gz
 ```
 
 The vote should be open for at least 72 hours (3 days). Votes from Pulsar PMC members will be considered binding, while anyone else is encouraged to verify the release and vote as well.
@@ -178,8 +178,8 @@ $ git push origin v0.X.0
 Promote the artifacts on the release location (need PMC permissions):
 
 ```
-svn move https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-candidate-1-src.tar.gz \
-         https://dist.apache.org/repos/dist/release/pulsar/puslar-manager/pulsar-manager-0.X.0/apache-pulsar-manager-0.X.0-src.tar.gz
+svn move https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/pulsar-manager-0.X.0-candidate-1 \
+         https://dist.apache.org/repos/dist/release/pulsar/puslar-manager/pulsar-manager-0.X.0
 Remove the old releases (if any). We only need the latest release there, older releases are available through the Apache archive:
 ```
 ```
