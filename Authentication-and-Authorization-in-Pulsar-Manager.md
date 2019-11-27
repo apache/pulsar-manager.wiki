@@ -173,7 +173,7 @@ CREATE TABLE IF NOT EXISTS roles (
   resource_type varchar(48),
   resouce_name varchar(48),
   resource_verbs varchar(1024),
-  UNIQUE (role)
+  UNIQUE (role_name)
 );
 ```
 Table roles are used to save the role, which is the same as the role in pulsar. The role table includes resource types, resource names, and resource verbs, as described above.
