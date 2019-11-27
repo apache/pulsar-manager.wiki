@@ -89,17 +89,17 @@ public interface NamespacesRepository {
 }
 public interface UsersRepository {
   // Create a user
-  void save(UserEntity userEntity);
+  void save(UserInfoEntity userInfoEntity);
   // Obtaining user information according to id
-  Optional<UserEntity> findById(long userId);
+  Optional<UserInfoEntity> findById(long userId);
   // Obtaining user information according to name
-  Optional<UserEntity> findByName(String name);
+  Optional<UserInfoEntity> findByUserName(String name);
   // Get user list
-  Page<UserEntity> getUsersList(Integer pageNum, Integer pageSize);
+  Page<UserInfoEntity> findUsersList(Integer pageNum, Integer pageSize);
   // Delete a user by user id
-  void remove(Long userId);
+  void delete(String name);
   // Update user info
-  void updateByUser(UserEntity userEntity);
+  void update(UserInfoEntity userInfoEntity);
 }
 public interface RolesRepository {
   // Create a role
@@ -153,12 +153,16 @@ These two tables are used to store tenants and namespaces. Paging query and filt
 ```
 CREATE TABLE IF NOT EXISTS users (
   user_id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  access_token varchar(256) NOT NULL,
   name varchar(256) NOT NULL,
   description varchar(128),
   email varchar(256),
   phone_number varchar(48),
+  location varchar(256),
+  company varchar(256),
+  expire LONG NOT NULL,
   UNIQUE (name)
-)
+);
 ```
 The user name should be unique, whether the platform logs in or the third party logs in.
 ```
