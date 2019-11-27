@@ -96,7 +96,7 @@ public interface UsersRepository {
   Optional<UserInfoEntity> findByUserName(String name);
   // Get user list
   Page<UserInfoEntity> findUsersList(Integer pageNum, Integer pageSize);
-  // Delete a user by user id
+  // Delete a user by user name
   void delete(String name);
   // Update user info
   void update(UserInfoEntity userInfoEntity);
