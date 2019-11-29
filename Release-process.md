@@ -228,7 +228,7 @@ For Pulsar Manager release downloads, visit:
 http://pulsar.apache.org/en/download/
 
 Release Notes are at:
-https://github.com/apache/pulsar-manager/releases
+http://pulsar.apache.org/en/pulsar-manager-release-notes/
 
 We would like to thank the contributors that made the release possible.
 
