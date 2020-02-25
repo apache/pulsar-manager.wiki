@@ -80,7 +80,7 @@ $ cp ../distribution/LICENSE.bin.txt pulsar-manager/LICENSE
 $ cp ../distribution/NOTICE.bin.txt pulsar-manager/NOTICE
 $ cp -r ../distribution/licenses pulsar-manager/
 $ cp -r ../build/distributions/pulsar-manager.tar ../front-end/dist pulsar-manager
-$ tar -czvf apache-pulsar-manager-0.X.0-bin.tar.gz pulsar-manager.tar pulsar-manager
+$ tar -czvf apache-pulsar-manager-0.X.0-bin.tar.gz pulsar-manager
 ```
 
 4. Sign and stage the artifacts
