@@ -79,7 +79,7 @@ $ cp ../distribution/LICENSE.bin.txt temp-release/pulsar-manager/LICENSE
 $ cp ../distribution/NOTICE.bin.txt temp-release/pulsar-manager/NOTICE
 $ cp -r ../distribution/licenses temp-release/pulsar-manager/
 $ cp -r ../build/distributions/pulsar-manager.tar ../front-end/dist temp-release/pulsar-manager
-$ cd temp-release/pulsar-manager
+$ cd temp-release
 $ tar -czvf apache-pulsar-manager-0.X.0-bin.tar.gz pulsar-manager
 ```
 
