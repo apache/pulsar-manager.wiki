@@ -56,4 +56,4 @@ Password: apachepulsar
 * Update the configuration bkvm.conf, set `bkvm.enabled` to `true`
 * Restart pulsar-manager
 
-Open the website `http://localhost:7750/bkvm`
+4. Open the website `http://localhost:7750/bkvm`
