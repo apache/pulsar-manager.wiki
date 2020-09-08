@@ -24,143 +24,36 @@ tar -zxvf apache-pulsar-manager-0.X.0-release-bin.tar.gz
 cd pulsar-manager
 ```
 
-### Start Pulsar Manager frontend service
-
-1. Install Nginx.
-
-* Mac
-```
-brew install nginx
-```
-
-* Ubuntu
-```
-apt-get install nginx
-```
-
-* Centos
-
-```
-yum install -y nginx
-```
-
-2. Copy the Nginx configuration file `nginx.conf` to the Nginx server.
-
-```
-worker_processes  1;
-
-events {
-    worker_connections  1024;
-}
-
-
-http {
-    include       mime.types;
-    default_type  application/octet-stream;
-
-    #access_log  logs/access.log  main;
-
-    sendfile        on;
-    #tcp_nopush     on;
-
-    #keepalive_timeout  0;
-    keepalive_timeout  65;
-
-    #gzip  on;
-
-    server {
-        listen       9527;
-        server_name  0.0.0.0;
-
-        location / {
-            root   /usr/local/var/www;
-            index  index.html index.htm;
-        }
-
-        location /admin {
-          proxy_pass http://localhost:7750;
-        }
-
-        location /pulsar-manager {
-          proxy_pass http://localhost:7750;
-        }
-
-        location /lookup {
-          proxy_pass http://localhost:7750;
-        }
-        error_page   500 502 503 504  /50x.html;
-        location = /50x.html {
-            root   /usr/local/var/www;
-        }
-    }
-}
-```
-
-3. Copy static resource.
-
-```
-cp -r dist/* /usr/local/var/www/
-```
-
-4. Start the Nginx server.
-
-```
-cp nginx.conf /usr/local/etc/nginx/
-nginx -t
-nginx
-```
-
-### Start Pulsar Manager backend service
+### Start Pulsar Manager backend and frontend service
 
 ```
 tar -zxvf pulsar-manager.tar
-./pulsar-manager/bin/pulsar-manager --logging.level.org.apache=INFO
+cd pulsar-manager
+cp -r ../dist ui
+./bin/pulsar-manager
 ```
 
 ### Validation
-1. Open the website http://localhost:9527 and log in to.
-Username: pulsar
-Password: pulsar
-
-
-2. Validate the login.
-
-3. Validate a new environment.
-
-4. Validate a tenant.
-
-5. Validate a namespace.
-
-6. Validate a topi.c
-
-7. Validate a subscription.
-
-8. Validate a cluster.
-
-9. Stop nginx.
+1. Init username and password
 
 ```
-nginx -s stop
+CSRF_TOKEN=$(curl http://localhost:7750/pulsar-manager/csrf-token)
+curl \
+    -H 'X-XSRF-TOKEN: $CSRF_TOKEN' \
+    -H 'Cookie: XSRF-TOKEN=$CSRF_TOKEN;' \
+    -H "Content-Type: application/json" \
+    -X PUT http://localhost:7750/pulsar-manager/users/superuser \
+    -d '{"name": "admin", "password": "apachepulsar", "description": "test", "email": "username@test.org"}'
 ```
 
-## Validation src.tar.gz
+2. Open the website `http://localhost:7750/ui/index.html` and log in to.
 
-### Validation backend
-```
-tar -zxvf apache-pulsar-manager-<release>-src.tar.gz
-cd pulsar-manager-release
-./gradlew build
-unzip build/distributions/pulsar-manager-0.X.0-release.zip
-./pulsar-manager-0.X.0-release/bin/pulsar-manager-0.X.0-release --logging.level.org.apache=INFO
-```
+Username: admin
+Password: apachepulsar
 
-### Validation frontend
+3. Validation bookkeeper management(optional)
 
-```
-cd front-end
-npm install --save
-npm run dev
-```
-Open the website http://localhost:9527 and log in to.
-Username: pulsar
-Password: pulsar
+* Update the configuration bkvm.conf, set `bkvm.enabled` to `true`
+* Restart pulsar-manager
+
+Open the website `http://localhost:7750/bkvm`
