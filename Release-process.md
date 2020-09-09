@@ -135,7 +135,7 @@ Please review and vote on the release candidate #1 for the version 0.X.0, as fol
 The complete staging area is available for your review, which includes:
 * Release notes [1]
 * The official Apache source and binary distributions to be deployed to dist.apache.org [2]
-* Source code tag "release-0.X.0" [4] with git sha XXXXXXXXXXXXXXXXXXXX
+* Source code tag "v0.X.0" [4] with git sha XXXXXXXXXXXXXXXXXXXX
 
 PulsarManager's KEYS file contains PGP keys we used to sign this release:
 https://dist.apache.org/repos/dist/release/pulsar/pulsar-manager/KEYS
