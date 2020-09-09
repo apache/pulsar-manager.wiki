@@ -7,6 +7,8 @@ Unzip the server distribution `apache-pulsar-manager-<release>-bin.tar.gz`. The 
 ```
 shasum -a 512 apache-pulsar-manager-<release>-src.tar.gz
 shasum -a 512 apache-pulsar-manager-<release>-bin.tar.gz
+gpg --verify apache-pulsar-manager-0.X.0-bin.tar.gz.asc apache-pulsar-manager-0.X.0-bin.tar.gz
+gpg --verify apache-pulsar-manager-0.X.0-src.tar.gz.asc apache-pulsar-manager-0.X.0-src.tar.gz
 ```
 
 Compare the contents of file .sha512, .asc to ensure consistency.
