@@ -94,11 +94,9 @@ shasum -a 512 apache-pulsar-manager-0.X.0-src.tar.gz > apache-pulsar-manager-0.X
 svn co https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager pulsar-manager
 cd pulsar-manager
 
-mkdir pulsar-manager-0.X.0-candidate-1
+mkdir apache-pulsar-manager-0.X.0
 
-cd pulsar-manager-0.X.0-candidate-1
-cp apache-pulsar-manager-0.X.0-src.tar.gz .
-cp apache-pulsar-manager-0.X.0-bin.tar.gz .
+mv ../../apache-pulsar-manager-0.X.0-* apache-pulsar-manager-0.X.0/
 
 svn add *
 svn ci -m 'Staging artifacts and signature for Pulsar Manager release 0.X.0'
