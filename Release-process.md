@@ -138,7 +138,7 @@ The complete staging area is available for your review, which includes:
 * Source code tag "v0.X.0" [4] with git sha XXXXXXXXXXXXXXXXXXXX
 
 PulsarManager's KEYS file contains PGP keys we used to sign this release:
-https://dist.apache.org/repos/dist/release/pulsar/pulsar-manager/KEYS
+https://dist.apache.org/repos/dist/dev/pulsar/KEYS
 
 Please download these packages and review this release candidate:
 
