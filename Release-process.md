@@ -152,10 +152,10 @@ The vote will be open for at least 72 hours. It is adopted by majority approval,
 
 
 Source and binary files:
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-bin.tar.gz
-https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0-src.tar.gz
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0/apache-pulsar-manager-0.X.0-bin.tar.gz
+https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/apache-pulsar-manager-0.X.0/apache-pulsar-manager-0.X.0-src.tar.gz
 
-SHA-1 checksums:
+SHA-512 checksums:
 
 028313cbbb24c5647e85a6df58a48d3c560aacc9  apache-pulsar-manager-0.X.0-bin.tar.gz
 97bb1000f70011e9a585186590e0688586590e09  apache-pulsar-manager-0.X.0-src.tar.gz
