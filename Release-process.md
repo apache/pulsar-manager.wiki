@@ -177,7 +177,7 @@ Promote the artifacts on the release location (need PMC permissions):
 
 ```
 svn move https://dist.apache.org/repos/dist/dev/pulsar/pulsar-manager/pulsar-manager-0.X.0-candidate-1 \
-         https://dist.apache.org/repos/dist/release/pulsar/puslar-manager/pulsar-manager-0.X.0
+         https://dist.apache.org/repos/dist/release/pulsar/pulsar-manager/pulsar-manager-0.X.0
 Remove the old releases (if any). We only need the latest release there, older releases are available through the Apache archive:
 ```
 ```
