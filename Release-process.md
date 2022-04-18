@@ -47,6 +47,8 @@ $ npm version 0.X.0
 # Commit 
 $ git commit -m "Release 0.X.0" -a
 
+export GPG_TTY=$(tty)
+
 # Create a "candidate" tag
 $ git tag -u $USER@apache.org v0.X.0-candidate-1 -m 'Release v0.X.0-candidate-1'
 
