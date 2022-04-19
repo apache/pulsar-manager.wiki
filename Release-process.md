@@ -110,7 +110,7 @@ You need to move the master version to the next iteration `X + 1`.
 
 ```
 $ git checkout master
-$ ./gradlew incrementVersion 0.X.0
+$ ./gradlew incrementVersion -Pversion=0.X.0
 $ cd front-end
 $ npm version 0.X.0
 ```
