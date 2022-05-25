@@ -194,6 +194,9 @@ svn rm https://dist.apache.org/repos/dist/release/pulsar/pulsar-manager/pulsar-m
 9. Publish a Docker Image.
 
 * Trigger the pulsar-manager-release-binaries with the tag name.
+```
+docker build -f docker/Dockerfile --platform linux/amd64 -t apachepulsar/pulsar-manager:v0.X.0 .
+```
 
 * Check https://hub.docker.com/r/apachepulsar/pulsar-manager to make sure the Docker image is published.
 * Run the command `docker pull apachepulsar/pulsar-manager:<tag>` to fetch the image. 
