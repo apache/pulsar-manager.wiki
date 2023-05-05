@@ -59,6 +59,12 @@ git push origin v0.X.0-candidate-1
 
 3. Build and inspect an artifact.
 
+Generate a release candidate source package:
+
+```
+$ git archive --format=tar.gz --output=apache-pulsar-manager-0.X.0-src.tar.gz --prefix=apache-pulsar-manager-0.X.0-src/ HEAD
+```
+
 Generate a jar package for the backend.
 
 ```
@@ -73,16 +79,16 @@ $ npm install --save
 $ npm run build:prod
 ```
 
-Generate a release candidate package.
+Generate a release candidate binary package:
 
 ```
-$ mkdir -p temp-release temp-release/pulsar-manager
-$ cp ../distribution/LICENSE.bin.txt temp-release/pulsar-manager/LICENSE
-$ cp ../distribution/NOTICE.bin.txt temp-release/pulsar-manager/NOTICE
-$ cp -r ../distribution/licenses temp-release/pulsar-manager/
-$ cp -r ../build/distributions/pulsar-manager.tar ../front-end/dist temp-release/pulsar-manager
+$ mkdir -p temp-release/apache-pulsar-manager-0.X.0-bin
+$ cp ../distribution/LICENSE.bin.txt temp-release/apache-pulsar-manager-0.X.0-bin/LICENSE
+$ cp ../distribution/NOTICE.bin.txt temp-release/apache-pulsar-manager-0.X.0-bin/NOTICE
+$ cp -r ../distribution/licenses temp-release/apache-pulsar-manager-0.X.0-bin/
+$ cp -r ../build/distributions/pulsar-manager.tar ../front-end/dist temp-release/apache-pulsar-manager-0.X.0-bin
 $ cd temp-release
-$ tar -czvf apache-pulsar-manager-0.X.0-bin.tar.gz pulsar-manager
+$ tar -czvf apache-pulsar-manager-0.X.0-bin.tar.gz apache-pulsar-manager-0.X.0-bin
 ```
 
 4. Sign and stage the artifacts
