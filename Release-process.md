@@ -202,7 +202,9 @@ svn rm https://dist.apache.org/repos/dist/release/pulsar/pulsar-manager/pulsar-m
 * Trigger the pulsar-manager-release-binaries with the tag name.
 ```
 docker build -f docker/Dockerfile --platform linux/amd64 -t apachepulsar/pulsar-manager:v0.X.0 .
+docker image tag apachepulsar/pulsar-manager:v0.X.0 apachepulsar/pulsar-manager:latest
 docker push apachepulsar/pulsar-manager:v0.X.0
+docker push apachepulsar/pulsar-manager:latest
 ```
 
 * Check https://hub.docker.com/r/apachepulsar/pulsar-manager to make sure the Docker image is published.
@@ -238,7 +240,7 @@ For Pulsar Manager release downloads, visit:
 http://pulsar.apache.org/download/
 
 Release Notes are at:
-http://pulsar.apache.org/pulsar-manager-release-notes/
+https://pulsar.apache.org/release-notes/pulsar-manager/
 
 We would like to thank the contributors that made the release possible.
 
